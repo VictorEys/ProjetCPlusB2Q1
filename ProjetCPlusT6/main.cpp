@@ -62,7 +62,7 @@ void Essai1()  // Attention : utilisez les flux texte (<< et >>) !!!!
   cout << "----- 1. Sérialisation/Désérialisation d'un objet de la classe Time ------" << endl;
   
   Time h(8,20);
-  h.display();
+  h.display(cout);
   cout << endl;
 
   cout << "----- Sauvegarde de l'heure dans le fichier H.xml -----" << endl;
@@ -78,7 +78,7 @@ void Essai1()  // Attention : utilisez les flux texte (<< et >>) !!!!
   getline(fichier2,tag);
   fichier2 >> t2;  // deserialisation
   fichier2.close();
-  t2.display();
+  t2.display(cout);
   cout << endl;
 }
 
@@ -112,7 +112,7 @@ void Essai3()  // Attention : utilisez les flux texte (<< et >>) !!!!
   cout << "----- 3. Sérialisation/Désérialisation d'un objet de la classe Timing ------" << endl;
   
   Timing t("Mardi",Time(8,20),Time(120));
-  t.display();
+  t.display(cout);
   cout << endl;
 
   cout << "----- Sauvegarde du timing dans le fichier T.xml -----" << endl;
@@ -128,7 +128,7 @@ void Essai3()  // Attention : utilisez les flux texte (<< et >>) !!!!
   getline(fichier2,tag);
   fichier2 >> t2;
   fichier2.close();
-  t2.display();
+  t2.display(cout);
   cout << endl;
 }
 
@@ -151,9 +151,12 @@ void Essai4()  // Attention : utilisez les flux texte (<< et >>) !!!!
   cout << "----- Chargement de l'event avec timing situe dans le fichier E1.xml -----" << endl;
   ifstream fichier2("E1.xml",ios::in);
   Event e;
+  cout << "ok" << endl;
   string tag;
   getline(fichier2,tag);
+  cout << "ok" << endl;
   fichier2 >> e;
+  cout << "ok" << endl;
   fichier2.close();
   e.display();
   cout << endl << endl;

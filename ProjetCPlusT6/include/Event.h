@@ -8,6 +8,9 @@ namespace planning{
 
   class Event
   {
+  friend std::istream& operator>>(std::istream& is, Event& e);
+  friend std::ostream& operator<<(std::ostream& os, const Event& e);
+
   private:
     int     code;
     char*   title;

@@ -12,7 +12,7 @@ PROGRAMS=test_event
 all:$(PROGRAMS)
 
 test_event: main.cpp $(OBJS)
-	$(COMP) main.cpp $(OBJS) -o test_5
+	$(COMP) main.cpp $(OBJS) -o test_6
 
 $(LIB_OBJ)/Event.o: $(LIB_SRC)/Event.cpp $(LIB_INCLUDE)/Event.h
 	$(COMP) $(LIB_SRC)/Event.cpp -c -o $(LIB_OBJ)/Event.o

@@ -9,6 +9,9 @@ namespace planning{
 
 	class Timing
 	{
+	friend std::istream& operator>>(std::istream& is, Timing& t);
+	friend std::ostream& operator<<(std::ostream& os, const Timing& t);
+
 	private:
 		std::string 	day;
 		Time 	start;

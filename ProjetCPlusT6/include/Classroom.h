@@ -7,6 +7,7 @@
 class Classroom: public Schedulable{
 
 friend std::ostream& operator<<(std::ostream& os, const Classroom& c);
+friend std::istream& operator>>(std::istream& is, Classroom& c);
 
 private:
 	std::string name;

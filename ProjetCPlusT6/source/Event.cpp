@@ -6,6 +6,49 @@ using namespace std;
 namespace planning{
 
 	int Event::currentCode = 1;
+
+	istream& operator>>(istream& is, Event& e){
+		string isCode, isTitle, tag;
+
+		getline(is, tag);
+		getline(is, tag);
+		getline(is, isCode);
+		getline(is, tag);
+		getline(is, tag);
+		getline(is, isTitle);
+		getline(is, tag);
+		getline(is, tag);
+		if(tag == " <timing>"){
+			e.timing = new Timing();
+			is >> *e.timing;
+			getline(is, tag);
+			getline(is, tag);
+		}
+
+		e.setCode(stoi(isCode));
+		e.setTitle(isTitle.c_str());
+
+		return is;
+	}
+
+	ostream& operator<<(ostream& os, const Event& e){
+		os << "<Event>" << endl;
+		os << "<code>" << endl; 
+		os << e.code << endl;
+		os << "</code>" << endl;
+		os << "<title>" << endl;
+		os << e.title << endl; 
+		os << "</title>" << endl;
+		if(e.timing != nullptr){
+			os << "<timing>" << endl;
+			os << *e.timing << endl;
+			os << "</timing>" << endl;			
+		}
+
+		os << "</Event>";
+
+		return os;
+	}
 	  
 	Event::Event(){
 		code = currentCode;
@@ -19,7 +62,7 @@ namespace planning{
 	}
 
 	Event::Event(int c, const char* t){
-		code = currentCode;
+		code = c;
 		title = new char[strlen(t) + 1];
 		strcpy(title, t);
 		timing = nullptr;
@@ -30,7 +73,7 @@ namespace planning{
 	}
 
 	Event::Event(int c, const char* t, Timing a){
-		code = currentCode;
+		code = c;
 		title = new char[strlen(t) + 1];
 		strcpy(title, t);
 		timing = new Timing(a);
@@ -41,7 +84,7 @@ namespace planning{
 	}
 
 	Event::Event(const Event& event2){
-		code = currentCode;
+		code = event2.code;
 		title = new char[strlen(event2.title) + 1];
 		strcpy(title, event2.title);
 		if(event2.timing != nullptr)

@@ -15,6 +15,41 @@ namespace planning{
 	const string Timing::SATURDAY = "Samedi";
 	const string Timing::SUNDAY = "Dimanche";
 
+	istream& operator>>(istream& is, Timing& t){
+		string isDay, tag;
+		getline(is, tag);
+		getline(is, tag);
+		getline(is, isDay);
+		getline(is, tag);
+		getline(is, tag);
+		is >> t.start;
+		getline(is, tag);
+		getline(is, tag);
+		is >> t.duration;
+		getline(is, tag);
+		getline(is, tag);
+
+		t.setDay(isDay);
+
+		return is;
+	}
+
+	ostream& operator<<(ostream& os, const Timing& t){
+		os << "<Timing>" << endl;
+		os << "<day>" << endl;
+		os << t.day << endl;
+		os << "</day>" << endl;
+		os << "<start>" << endl;
+		os << t.start << endl;
+		os << "</start>" << endl;
+		os << "<duration>" << endl;
+		os << t.duration << endl;
+		os << "</duration>" << endl;
+		os << "</Timing>";
+
+		return os;
+	}
+
 	int Timing::dayToIndex(string day)
 	{
 		if (day == MONDAY) 	return 0;

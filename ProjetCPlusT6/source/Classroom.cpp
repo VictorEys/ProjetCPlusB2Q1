@@ -5,9 +5,45 @@
 using namespace std;
 
  ostream& operator<<(ostream& os, const Classroom& c){
- 	os << c.toString();
+ 	/*os << c.toString();
+
+ 	return os;*/
+
+ 	os << "<Classroom>" << endl;
+ 	os << "<id>" << endl;
+ 	os << c.id << endl;
+ 	os << "</id>" << endl;
+ 	os << "<name>" << endl;
+ 	os << c.name << endl;
+ 	os << "</name>" << endl;
+ 	os << "<seatingCapacity>" << endl;
+ 	os << c.seatingCapacity << endl;
+ 	os << "</seatingCapacity>" << endl;
+ 	os << "</Classroom>";
 
  	return os;
+ }
+
+ istream& operator>>(istream& is, Classroom& c){
+
+ 	string isId, isName, isSeatingCapacity, tag;
+ 	getline(is, tag);
+ 	getline(is, tag);
+ 	getline(is, isId);
+ 	getline(is, tag);
+ 	getline(is, tag);
+ 	getline(is, isName);
+ 	getline(is, tag);
+ 	getline(is, tag);
+ 	getline(is, isSeatingCapacity);
+ 	getline(is, tag);
+ 	getline(is, tag);
+
+ 	c.setId(stoi(isId));
+ 	c.setName(isName);
+ 	c.setSeatingCapacity(stoi(isSeatingCapacity));
+
+ 	return is;
  }
 
 Classroom::Classroom() : Schedulable(){

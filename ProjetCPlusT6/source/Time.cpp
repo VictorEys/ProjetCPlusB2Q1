@@ -26,7 +26,7 @@ namespace planning{
 
 	istream& operator>>(istream& is, Time& t)
 	{
-		string saisie;
+		/*string saisie;
 		is >> saisie;
 
 		for(int i = 0; i < saisie.length(); i++)
@@ -42,6 +42,21 @@ namespace planning{
 		t.hour = h;
 		t.minute = m;
 
+		return is;*/
+
+		string isHour, isMinute, tag;
+		getline(is, tag);
+		getline(is, tag);
+		getline(is, isHour);
+		getline(is, tag);
+		getline(is, tag);
+		getline(is, isMinute);
+		getline(is, tag);
+		getline(is, tag);
+
+		t.setHour(stoi(isHour));
+		t.setMinute(stoi(isMinute));
+
 		return is;
 	}
 
@@ -53,7 +68,18 @@ namespace planning{
 
 		os << ss.str();*/
 
-		t.display(os);
+		/*t.display(os);
+
+		return os;*/
+
+		os << "<Time>" << endl;
+		os << "<hour>" << endl;
+		os << t.hour << endl;
+		os << "</hour>" << endl;
+		os << "<minute>" << endl;
+		os << t.minute << endl;
+		os << "</minute>" << endl;
+		os << "</Time>";
 
 		return os;
 	}
