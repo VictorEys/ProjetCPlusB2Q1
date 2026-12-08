@@ -18,7 +18,7 @@ namespace planning{
 		getline(is, isTitle);
 		getline(is, tag);
 		getline(is, tag);
-		if(tag == " <timing>"){
+		if(tag == "<timing>"){
 			e.timing = new Timing();
 			is >> *e.timing;
 			getline(is, tag);
