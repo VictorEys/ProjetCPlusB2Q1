@@ -26,24 +26,6 @@ namespace planning{
 
 	istream& operator>>(istream& is, Time& t)
 	{
-		/*string saisie;
-		is >> saisie;
-
-		for(int i = 0; i < saisie.length(); i++)
-		{
-			if(saisie[i] == 'h' || saisie[i] == 'H')
-				saisie[i] = ' ';
-		}
-
-		stringstream ss(saisie);
-		int h, m;
-		ss >> h >> m;
-
-		t.hour = h;
-		t.minute = m;
-
-		return is;*/
-
 		string isHour, isMinute, tag;
 		getline(is, tag);
 		getline(is, tag);
@@ -62,16 +44,6 @@ namespace planning{
 
 	ostream& operator<<(ostream& os, const Time& t)
 	{
-		/*stringstream ss;
-
-		ss << t.hour << "h" << t.minute;
-
-		os << ss.str();*/
-
-		/*t.display(os);
-
-		return os;*/
-
 		os << "<Time>" << endl;
 		os << "<hour>" << endl;
 		os << t.hour << endl;
