@@ -10,8 +10,8 @@ namespace planning{
 		int code;
 
 	public:
-		static const int INVALID_DAY = 1;
-		static const int NO_TIMING = 2;
+		static const int INVALID_DAY;
+		static const int NO_TIMING;
 
 		TimingException();
 		TimingException(std::string message, int c);

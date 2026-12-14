@@ -7,6 +7,9 @@ using namespace std;
 
 namespace planning{
 
+	const int TimingException::INVALID_DAY = 1;
+	const int TimingException::NO_TIMING = 2;
+
 	TimingException::TimingException() : Exception("Invalid day"){
 		code = INVALID_DAY;
 

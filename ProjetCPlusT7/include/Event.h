@@ -39,6 +39,7 @@ namespace planning{
 
     // affichage Event
     void display() const;
+    std::string toString() const;
   };
 }
 

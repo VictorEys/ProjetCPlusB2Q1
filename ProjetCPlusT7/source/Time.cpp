@@ -135,6 +135,18 @@ namespace planning{
 		os << minute << endl;
 	}
 
+	string Time::toString() const {
+	    stringstream ss;
+
+	    if(hour < 10) ss << "0";
+	    ss << hour << "h";
+
+	    if(minute < 10) ss << "0";
+	    ss << minute;
+
+	    return ss.str();
+	}
+
 	Time& Time::operator=(const Time& t)
 	{
 		hour = t.hour;

@@ -34,6 +34,7 @@ namespace planning{
 
 		//display
 		void display(std::ostream& os) const;
+		std::string toString() const;
 
 		//opérateur
 		Time& operator=(const Time& t);

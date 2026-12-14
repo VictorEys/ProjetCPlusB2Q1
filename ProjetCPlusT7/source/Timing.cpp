@@ -1,6 +1,7 @@
 #include "Timing.h"
 #include <iostream>
 #include <cstring>
+#include <sstream>
 using namespace std;
 
 int jourVersIndex(string jour);
@@ -133,6 +134,15 @@ namespace planning{
 		start.display(os);
 		os << "Duration : ";
 		duration.display(os);
+	}
+
+	std::string Timing::toString() const {
+	    std::stringstream ss;
+
+	    ss << day << " : " << start.toString()
+	       << " (durée : " << duration.toString() << ")";
+
+	    return ss.str();
 	}
 
 	bool Timing::operator<(const Timing& t) const

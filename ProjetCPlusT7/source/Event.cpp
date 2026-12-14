@@ -1,6 +1,7 @@
 #include "Event.h"
 #include <iostream>
 #include <cstring>
+#include <sstream>
 using namespace std;
 
 namespace planning{
@@ -150,5 +151,17 @@ namespace planning{
 			cout << "---Pas de timing défini---" << endl;
 		else
 			timing->display(cout);
+	}
+
+	std::string Event::toString() const {
+	    std::stringstream ss;
+
+	    ss << "Event " << code << " - " << title << "\n";
+
+	    if (timing != nullptr) {
+	        ss << timing->toString();
+	    }
+
+	    return ss.str();
 	}
 }

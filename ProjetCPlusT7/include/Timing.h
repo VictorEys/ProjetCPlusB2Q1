@@ -45,6 +45,7 @@ namespace planning{
 
 		//display
 		void display(std::ostream& os) const;
+		std::string toString() const;
 
 		//opérateur
 		bool operator<(const Timing& t) const;
