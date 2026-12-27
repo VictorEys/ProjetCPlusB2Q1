@@ -5,9 +5,15 @@
 
 using namespace std;
 
+Timetable Timetable::instance;
+
 Timetable::Timetable(){}
 
 Timetable::~Timetable(){}
+
+Timetable& Timetable::getInstance(){
+	return instance;
+}
 
 void Timetable::addClassroom(const string& name, int seatingCapacity){
 	Classroom classroom(name, seatingCapacity);

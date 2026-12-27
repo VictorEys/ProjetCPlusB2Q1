@@ -11,14 +11,22 @@ using namespace std;
 
 class Timetable{
 private:
+	static Timetable instance;
+
 	set<Classroom> classrooms;
 	set<Professor> professors;
 	set<Group> groups;
 
+	Timetable();
+	Timetable(const Timetable&) = delete;
+	Timetable& operator=(const Timetable&) = delete;
+
+
 public:
 
-	Timetable();
  	~Timetable();
+
+ 	static Timetable& getInstance();
 
 	void addClassroom(const string& name,int seatingCapacity);
 	void displayClassrooms() const;

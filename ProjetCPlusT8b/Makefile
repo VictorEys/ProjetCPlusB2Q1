@@ -14,12 +14,12 @@ OBJS=$(LIB_OBJ)/Event.o $(LIB_OBJ)/Time.o $(LIB_OBJ)/Timing.o $(LIB_OBJ)/Schedul
 	 $(LIB_OBJ)/Timetable.o
 
 
-PROGRAMS=test_8a
+PROGRAMS=test_8b
 
 all:$(PROGRAMS)
 
-test_8a: main.cpp $(OBJS) $(XML_FILES)
-	$(COMP) main.cpp $(OBJS) -o test_8a
+test_8b: main.cpp $(OBJS) $(XML_FILES)
+	$(COMP) main.cpp $(OBJS) -o test_8b
 
 $(LIB_OBJ)/Event.o: $(LIB_SRC)/Event.cpp $(LIB_INCLUDE)/Event.h
 	$(COMP) $(LIB_SRC)/Event.cpp -c -o $(LIB_OBJ)/Event.o
