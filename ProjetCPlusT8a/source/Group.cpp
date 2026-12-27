@@ -26,6 +26,14 @@ Group::Group(int id, const string& t) : Schedulable(id){
 	#endif
 }
 
+Group::Group(const string& t) : Schedulable(){
+	name = t;
+
+	#ifdef DEBUG
+	cout << "---constructeur d'initialisation Group---" << endl;
+	#endif
+}
+
 Group::Group(const Group& group2) : Schedulable(group2.id){
 	name = group2.name;
 
@@ -61,4 +69,12 @@ Group& Group::operator=(const Group& g){
 	name = g.name;
 
 	return (*this);
+}
+
+bool Group::operator<(const Group& g) const{
+    return name < g.name;
+}
+
+bool Group::operator>(const Group& g) const{
+    return g < *this;
 }

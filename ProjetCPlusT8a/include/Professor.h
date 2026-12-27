@@ -15,6 +15,7 @@ private:
 public:
 	Professor();
 	Professor(int id, const std::string& lN, const std::string& fN);
+	Professor(const std::string& lN, const std::string& fN);
 	Professor(const Professor& Professor2);
 	virtual ~Professor();
 
@@ -27,6 +28,8 @@ public:
 	std::string tuple() const override;
 
 	Professor& operator=(const Professor& p);
+	bool operator<(const Professor& p) const;
+	bool operator>(const Professor& p) const;
 };
 
 #endif

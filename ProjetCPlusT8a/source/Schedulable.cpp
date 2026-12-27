@@ -4,8 +4,10 @@
 
 using namespace std;
 
+int Schedulable::currentId = 1;
+
 Schedulable::Schedulable(){
-	id = 0;
+	id = currentId++;
 
 	#ifdef DEBUG
 	cout << "--- constructeur par default Schedulable ---" << endl;

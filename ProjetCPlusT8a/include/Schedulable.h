@@ -6,6 +6,7 @@
 class Schedulable{
 protected:
 	int 	id;
+	static int currentId;
 
 public:
 	Schedulable();

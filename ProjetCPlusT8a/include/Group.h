@@ -15,6 +15,7 @@ public:
 	//Constructeur
 	Group();
 	Group(int id, const std::string& t);
+	Group(const std::string& t);
 	Group(const Group& group2);
 	virtual ~Group();
 
@@ -27,5 +28,7 @@ public:
 
 	//operateur
 	Group& operator=(const Group& g);
+	bool operator<(const Group& g) const;
+	bool operator>(const Group& g) const;
 };
 #endif

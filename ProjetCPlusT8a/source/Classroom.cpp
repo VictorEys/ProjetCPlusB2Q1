@@ -55,7 +55,16 @@ Classroom::Classroom() : Schedulable(){
 	#endif
 }
 
-Classroom::Classroom(int id, string t, int sC) : Schedulable(id){
+Classroom::Classroom(int id, const string& t, int sC) : Schedulable(id){
+	name = t;
+	seatingCapacity = sC;
+
+	#ifdef DEBUG
+	cout << "constructeur d'initialisation Classroom" << endl;
+	#endif
+}
+
+Classroom::Classroom(const string& t, int sC) : Schedulable(){
 	name = t;
 	seatingCapacity = sC;
 
@@ -110,4 +119,12 @@ Classroom& Classroom::operator=(const Classroom& c){
 	seatingCapacity = c.seatingCapacity;
 
 	return (*this);
+}
+
+bool Classroom::operator<(const Classroom& c) const{
+    return name < c.name;
+}
+
+bool Classroom::operator>(const Classroom& c) const{
+    return c < *this;
 }

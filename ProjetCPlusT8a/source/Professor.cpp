@@ -28,6 +28,15 @@ Professor::Professor (int id, const string& lN, const string& fN) : Schedulable(
 	#endif
 }
 
+Professor::Professor (const string& lN, const string& fN) : Schedulable(){
+	lastName = lN;
+	firstName = fN;
+
+	#ifdef DEBUG
+	cout << "--- constructeur d'initialistion de Professor ---" << endl;
+	#endif
+}
+
 Professor::Professor(const Professor& Professor2) : Schedulable(Professor2.id){
 	lastName = Professor2.lastName;
 	firstName = Professor2.firstName;
@@ -75,4 +84,15 @@ Professor& Professor::operator=(const Professor& p){
 	firstName = p.firstName;
 
 	return (*this);
+}
+
+bool Professor::operator<(const Professor& p) const{
+    if(lastName != p.lastName)
+        return lastName < p.lastName;
+
+    return firstName < p.firstName;
+}
+
+bool Professor::operator>(const Professor& p) const{
+    return p < *this;
 }

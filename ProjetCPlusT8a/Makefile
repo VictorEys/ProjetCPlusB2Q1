@@ -10,15 +10,16 @@ XML_FILES=$(LIB_INCLUDE)/XmlFileSerializer.hpp \
 COMP= g++ -I $(LIB_INCLUDE) $(DEBUG_FLAG)
 OBJS=$(LIB_OBJ)/Event.o $(LIB_OBJ)/Time.o $(LIB_OBJ)/Timing.o $(LIB_OBJ)/Schedulable.o \
 	 $(LIB_OBJ)/Professor.o $(LIB_OBJ)/Group.o $(LIB_OBJ)/Classroom.o $(LIB_OBJ)/Exception.o \
-	 $(LIB_OBJ)/TimeException.o $(LIB_OBJ)/TimingException.o $(LIB_OBJ)/XmlFileSerializerException.o
+	 $(LIB_OBJ)/TimeException.o $(LIB_OBJ)/TimingException.o $(LIB_OBJ)/XmlFileSerializerException.o \
+	 $(LIB_OBJ)/Timetable.o
 
 
-PROGRAMS=test_7
+PROGRAMS=test_8a
 
 all:$(PROGRAMS)
 
-test_7: main.cpp $(OBJS) $(XML_FILES)
-	$(COMP) main.cpp $(OBJS) -o test_7
+test_8a: main.cpp $(OBJS) $(XML_FILES)
+	$(COMP) main.cpp $(OBJS) -o test_8a
 
 $(LIB_OBJ)/Event.o: $(LIB_SRC)/Event.cpp $(LIB_INCLUDE)/Event.h
 	$(COMP) $(LIB_SRC)/Event.cpp -c -o $(LIB_OBJ)/Event.o
@@ -52,6 +53,9 @@ $(LIB_OBJ)/TimingException.o: $(LIB_SRC)/TimingException.cpp $(LIB_INCLUDE)/Timi
 
 $(LIB_OBJ)/XmlFileSerializerException.o: $(LIB_SRC)/XmlFileSerializerException.cpp $(LIB_INCLUDE)/XmlFileSerializerException.h
 	$(COMP) $(LIB_SRC)/XmlFileSerializerException.cpp -c -o $(LIB_OBJ)/XmlFileSerializerException.o
+
+$(LIB_OBJ)/Timetable.o: $(LIB_SRC)/Timetable.cpp $(LIB_INCLUDE)/Timetable.h
+	$(COMP) $(LIB_SRC)/Timetable.cpp -c -o $(LIB_OBJ)/Timetable.o
 
 clean:
 	rm -f $(OBJS) core

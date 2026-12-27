@@ -16,7 +16,8 @@ private:
 public:
 	//Constructeur
 	Classroom();
-	Classroom(int id, std::string n, int sC);
+	Classroom(int id, const std::string& n, int sC);
+	Classroom(const std::string& n, int sC);
 	Classroom(const Classroom& classroom2);
 	virtual ~Classroom();
 
@@ -31,6 +32,8 @@ public:
 
 	//operateur
 	Classroom& operator=(const Classroom& c);
+	bool operator<(const Classroom& c) const;
+	bool operator>(const Classroom& c) const;
 };
 
 
