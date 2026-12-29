@@ -1,4 +1,5 @@
 #include "Timetable.h"
+#include "Exception.h"
 
 #include <iostream>
 #include <iterator>
@@ -13,6 +14,11 @@ Timetable::~Timetable(){}
 
 Timetable& Timetable::getInstance(){
 	return instance;
+}
+
+
+set<Classroom> Timetable::getClassrooms() const{
+	return classrooms;
 }
 
 void Timetable::addClassroom(const string& name, int seatingCapacity){
@@ -39,14 +45,14 @@ Classroom Timetable::findClassroomById(int id) const{
 			return *it;
 	}
 
-	return Classroom();
+	throw Exception("Classroom Id : " + to_string(id) + " not found.");
 }
 
 Classroom Timetable::findClassroomByIndex(int index) const{
 	set<Classroom>::const_iterator it;
 
 	if(index < 0 || index >= classrooms.size())
-		return Classroom();
+		throw Exception("Invalid Index");
 
 	it = classrooms.begin();
 	advance(it, index);
@@ -64,13 +70,15 @@ void Timetable::deleteClassroomById(int id){
 			return;
 		}
 	}
+
+	throw Exception("Classroom Id : " + to_string(id) + " not found.");
 }
 
 void Timetable::deleteClassroomByIndex(int index){
 	set<Classroom>::iterator it;
 
 	if(index < 0 || index >= classrooms.size())
-		return;
+		throw Exception("Invalid Index");
 
 	it = classrooms.begin();
 	advance(it, index);
@@ -80,7 +88,9 @@ void Timetable::deleteClassroomByIndex(int index){
 
 
 
-
+set<Professor> Timetable::getProfessors() const{
+	return professors;
+}
 
 void Timetable::addProfessor(const string& lastName, const string& firstName){
 	Professor professor(lastName, firstName);
@@ -106,14 +116,14 @@ Professor Timetable::findProfessorById(int id) const{
 			return *it;
 	}
 
-	return Professor();
+	throw Exception("Professor Id : " + to_string(id) + " not found.");
 }
 
 Professor Timetable::findProfessorByIndex(int index) const{
 	set<Professor>::const_iterator it;
 
 	if(index < 0 || index >= professors.size())
-		return Professor();
+		throw Exception("Invalid Index");
 
 	it = professors.begin();
 	advance(it, index);
@@ -131,13 +141,15 @@ void Timetable::deleteProfessorById(int id){
 			return;
 		}
 	}
+
+	throw Exception("Professor Id : " + to_string(id) + " not found.");
 }
 
 void Timetable::deleteProfessorByIndex(int index){
 	set<Professor>::iterator it;
 
 	if(index < 0 || index >= professors.size())
-		return;
+		throw Exception("Index invalide !");
 
 	it = professors.begin();
 	advance(it, index);
@@ -146,6 +158,9 @@ void Timetable::deleteProfessorByIndex(int index){
 
 
 
+set<Group> Timetable::getGroups() const{
+	return groups;
+}
 
 void Timetable::addGroup(const string& name){
 	Group group(name);
@@ -171,14 +186,14 @@ Group Timetable::findGroupById(int id) const{
 			return *it;
 	}
 
-	return Group();
+	throw Exception("Group Id : " + to_string(id) + " not found.");
 }
 
 Group Timetable::findGroupByIndex(int index) const{
 	set<Group>::const_iterator it;
 
 	if(index < 0 || index >= groups.size())
-		return Group();
+		throw Exception("Invalid Index");
 
 	it = groups.begin();
 	advance(it, index);
@@ -196,13 +211,15 @@ void Timetable::deleteGroupById(int id){
 			return;
 		}
 	}
+
+	throw Exception("Group Id : " + to_string(id) + " not found.");
 }
 
 void Timetable::deleteGroupByIndex(int index){
 	set<Group>::iterator it;
 
 	if(index < 0 || index >= groups.size())
-		return;
+		throw Exception("Invalid Index");
 
 	it = groups.begin();
 	advance(it, index);

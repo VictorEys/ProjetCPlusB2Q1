@@ -7,12 +7,19 @@
 #include <QFileDialog>
 #include <iostream>
 #include <sstream>
+#include <set>
+
+#include "Exception.h"
+
+
 using namespace std;
 
-ApplicHoraireWindow::ApplicHoraireWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::ApplicHoraireWindow)
+ApplicHoraireWindow::ApplicHoraireWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::ApplicHoraireWindow),
+timetable(Timetable::getInstance())
 {
     ui->setupUi(this);
     ::close(2);
+
 
     // Configuration de la table des professeurs
     ui->tableWidgetProfesseurs->setColumnCount(3);
@@ -486,6 +493,30 @@ void ApplicHoraireWindow::on_pushButtonAjouterProfesseur_clicked() {
     cout << "Clic sur bouton Ajouter Professeur" << endl;
     // TO DO (Etape 9)
 
+    string lN = getProfessorLastName();
+    string fN = getProfessorFirstName();
+
+
+
+    if(lN.empty() || fN.empty() || lN[0] == ' ' || fN[0] == ' ')
+    {
+        dialogError("Erreur encodage.", "Nom ou Prénom du professeur ne peut pas être vide !");
+        return;
+    }
+
+    setProfessorLastName("");
+    setProfessorFirstName("");
+
+    timetable.addProfessor(lN, fN);   
+    clearTableProfessors();
+
+    set<Professor> professors = timetable.getProfessors();
+    set<Professor>::const_iterator it;
+
+    for(it = professors.begin(); it != professors.end(); it++)
+    {
+        addTupleTableProfessors(it->tuple());
+    }
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -493,6 +524,25 @@ void ApplicHoraireWindow::on_pushButtonAjouterGroupe_clicked() {
     cout << "Clic sur bouton Ajouter Groupe" << endl;
     // TO DO (Etape 9)
 
+    string name = getGroupName();
+
+    if(name.empty() || name[0] == ' ')
+    {
+        dialogError("Erreur encodage.", "Numéro ne peut pas être vide !");
+        return;
+    }
+
+    clearGroupName();
+    timetable.addGroup(name);
+    clearTableGroups();
+
+    set<Group> groups = timetable.getGroups();
+    set<Group>::const_iterator it;
+
+    for(it = groups.begin(); it != groups.end(); it++)
+    {
+        addTupleTableGroups(it->tuple());
+    }
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -500,6 +550,29 @@ void ApplicHoraireWindow::on_pushButtonAjouterLocal_clicked() {
     cout << "Clic sur bouton Ajouter Local" << endl;
     // TO DO (Etape 9)
 
+    string name = getClassroomName();
+
+    if(name.empty() || name[0] == ' ')
+    {
+        dialogError("Erreur encodage.", "Nom de local ne peut pas être vide !");
+        return;
+    }
+
+    int capacity = dialogInputInt("Encodage.",
+                                  "Combien de places contient ce local ?");
+
+    setClassroomName("");
+
+    timetable.addClassroom(name, capacity);
+    clearTableClassrooms();
+
+    set<Classroom> classrooms = timetable.getClassrooms();
+    set<Classroom>::const_iterator it;
+
+    for(it = classrooms.begin(); it != classrooms.end(); it++)
+    {
+        addTupleTableClassrooms(it->tuple());
+    }
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -507,6 +580,24 @@ void ApplicHoraireWindow::on_pushButtonSupprimerProfesseur_clicked() {
     cout << "Clic sur bouton Supprimer Professeur" << endl;
     // TO DO (Etape 9)
 
+    int index = getIndexProfessorSelection();
+
+    if(index == -1)
+    {
+        dialogError("Erreur", "Aucun Professeur sélectionné !");
+        return;
+    }
+    
+    timetable.deleteProfessorByIndex(index); 
+    clearTableProfessors();
+
+    set<Professor> professors = timetable.getProfessors();
+    set<Professor>::const_iterator it;
+
+    for(it = professors.begin(); it != professors.end(); it++)
+    {
+        addTupleTableProfessors(it->tuple());
+    }
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -514,6 +605,29 @@ void ApplicHoraireWindow::on_pushButtonSupprimerGroupe_clicked() {
     cout << "Clic sur bouton Supprimer Groupe" << endl;
     // TO DO (Etape 9)
 
+    list<int> indexes = getIndexesGroupsSelection();
+
+    if(indexes.empty())
+    {
+        dialogError("Erreur", "Aucun Group sélectionné !");
+        return;
+    }
+
+    list<int>::reverse_iterator it;
+    for(it = indexes.rbegin(); it!= indexes.rend(); it++)
+    {
+        timetable.deleteGroupByIndex(*it);
+    }
+
+    clearTableGroups();
+
+    set<Group> groups = timetable.getGroups();
+    set<Group>::const_iterator itGroup;
+
+    for(itGroup = groups.begin(); itGroup != groups.end(); itGroup++)
+    {
+        addTupleTableGroups(itGroup->tuple());
+    }
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -521,6 +635,24 @@ void ApplicHoraireWindow::on_pushButtonSupprimerLocal_clicked() {
     cout << "Clic sur bouton Supprimer Local" << endl;
     // TO DO (Etape 9)
 
+    int index = getIndexClassroomSelection();
+
+    if(index == -1)
+    {
+        dialogError("Erreur", "Aucun Local sélectionné !");
+        return;
+    }
+
+    timetable.deleteClassroomByIndex(index);
+    clearTableClassrooms();
+
+    set<Classroom> classrooms = timetable.getClassrooms();
+    set<Classroom>::const_iterator it;
+
+    for(it = classrooms.begin(); it != classrooms.end(); it++)
+    {
+        addTupleTableClassrooms(it->tuple());
+    }
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -577,6 +709,28 @@ void ApplicHoraireWindow::on_actionSupprimerProfesseur_triggered() {
     cout << "Clic sur Menu Supprimer --> Item Professeur" << endl;
     // TO DO (Etape 9)
 
+    int id = dialogInputInt("Demande Id", "Entrez l'Id du professeurs à supprimer.");
+
+    try
+    {
+        timetable.deleteProfessorById(id);
+    }
+    catch(Exception& e)
+    {
+        dialogError("Erreur delete.", e.getMessage());
+        return;
+    }
+
+
+    clearTableProfessors();
+
+    set<Professor> professors = timetable.getProfessors();
+    set<Professor>::const_iterator it;
+
+    for(it = professors.begin(); it != professors.end(); it++)
+    {
+        addTupleTableProfessors(it->tuple());
+    }
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -584,13 +738,54 @@ void ApplicHoraireWindow::on_actionSupprimerGroupe_triggered() {
     cout << "Clic sur Menu Supprimer --> Item Groupe" << endl;
     // TO DO (Etape 9)
 
+    int id = dialogInputInt("Demande Id", "Entrez l'Id du Groupe à supprimer.");
+
+    try
+    {
+        timetable.deleteGroupById(id);
+    }
+    catch(Exception& e)
+    {
+        dialogError("Erreur delete.", e.getMessage());
+        return;
+    }
+
+    clearTableGroups();
+
+    set<Group> groups = timetable.getGroups();
+    set<Group>::const_iterator itGroup;
+
+    for(itGroup = groups.begin(); itGroup != groups.end(); itGroup++)
+    {
+        addTupleTableGroups(itGroup->tuple());
+    }
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
 void ApplicHoraireWindow::on_actionSupprimerLocal_triggered() {
     cout << "Clic sur Menu Supprimer --> Item Local" << endl;
     // TO DO (Etape 9)
+    int id = dialogInputInt("Demande Id", "Entrez l'Id du Local à supprimer.");
 
+    try
+    {
+        timetable.deleteClassroomById(id);
+    }
+    catch(Exception& e)
+    {
+        dialogError("Erreur delete.", e.getMessage());
+        return;
+    }
+
+    clearTableClassrooms();
+
+    set<Classroom> classrooms = timetable.getClassrooms();
+    set<Classroom>::const_iterator it;
+
+    for(it = classrooms.begin(); it != classrooms.end(); it++)
+    {
+        addTupleTableClassrooms(it->tuple());
+    }
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////

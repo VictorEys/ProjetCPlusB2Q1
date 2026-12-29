@@ -4,6 +4,7 @@
 #include <QMainWindow>
 #include <string>
 #include <list>
+#include "Timetable.h"
 using namespace std;
 
 QT_BEGIN_NAMESPACE
@@ -13,6 +14,8 @@ QT_END_NAMESPACE
 class ApplicHoraireWindow : public QMainWindow
 {
     Q_OBJECT
+private:
+    Timetable& timetable;
 
 public:
     ApplicHoraireWindow(QWidget *parent = nullptr);

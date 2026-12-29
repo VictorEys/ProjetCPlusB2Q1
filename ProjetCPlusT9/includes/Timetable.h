@@ -28,6 +28,7 @@ public:
 
  	static Timetable& getInstance();
 
+ 	set<Classroom> getClassrooms() const;
 	void addClassroom(const string& name,int seatingCapacity);
 	void displayClassrooms() const;
 	Classroom findClassroomById(int id) const;
@@ -35,6 +36,7 @@ public:
 	void deleteClassroomByIndex(int index);
 	void deleteClassroomById(int id);
 
+	set<Professor> getProfessors() const;
 	void addProfessor(const string& lastName,const string& firstName);
 	void displayProfessors() const;
 	Professor findProfessorById(int id) const;
@@ -42,6 +44,7 @@ public:
 	void deleteProfessorByIndex(int index);
 	void deleteProfessorById(int id);
 
+	set<Group>getGroups() const;
 	void addGroup(const string& name);
 	void displayGroups() const;
 	Group findGroupById(int id) const;
