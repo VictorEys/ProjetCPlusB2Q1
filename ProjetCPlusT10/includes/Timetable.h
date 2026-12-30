@@ -2,10 +2,12 @@
 #define TIMETABLE_H
 
 #include <set>
+#include <list>
 
-#include"Classroom.h"
-#include"Professor.h"
-#include"Group.h"
+#include "Classroom.h"
+#include "Professor.h"
+#include "Group.h"
+#include "Course.h"
 
 using namespace std;
 
@@ -16,6 +18,7 @@ private:
 	set<Classroom> classrooms;
 	set<Professor> professors;
 	set<Group> groups;
+	list<Course> courses;
 
 	Timetable();
 	Timetable(const Timetable&) = delete;
@@ -35,6 +38,7 @@ public:
 	Classroom findClassroomByIndex(int index) const;
 	void deleteClassroomByIndex(int index);
 	void deleteClassroomById(int id);
+	bool isClassroomAvailable(int id, const Timing& timing);
 
 	set<Professor> getProfessors() const;
 	void addProfessor(const string& lastName,const string& firstName);
@@ -43,6 +47,7 @@ public:
 	Professor findProfessorByIndex(int index) const;
 	void deleteProfessorByIndex(int index);
 	void deleteProfessorById(int id);
+	bool isProfessorAvailable(int id, const Timing& timing);
 
 	set<Group>getGroups() const;
 	void addGroup(const string& name);
@@ -51,6 +56,9 @@ public:
 	Group findGroupByIndex(int index) const;
 	void deleteGroupByIndex(int index);
 	void deleteGroupById(int id);
+	bool isGroupAvailable(int id, const Timing& timing);
+
+	void schedule(Course& c, const Timing& t);
 
 	void clear();
 	void save(const string& timetableName);

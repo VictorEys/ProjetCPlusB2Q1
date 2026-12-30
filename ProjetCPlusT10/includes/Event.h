@@ -22,8 +22,8 @@ namespace planning{
 
     // Const - Dest Event
     Event();
-    Event(int c, const char* t);
-    Event(int c, const char* t, Timing a);
+    Event(const char* t);
+    Event(const char* t, Timing a);
     Event(const Event& event2);
     ~Event();
 

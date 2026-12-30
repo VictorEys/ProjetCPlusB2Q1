@@ -51,6 +51,8 @@ namespace planning{
 		bool operator<(const Timing& t) const;
 		bool operator>(const Timing& t) const;
 		bool operator==(const Timing& t) const;
+
+		bool intersect(const Timing& t) const;
 	};
 }
 

@@ -87,6 +87,21 @@ void Timetable::deleteClassroomByIndex(int index){
 	classrooms.erase(it);
 }
 
+bool Timetable::isClassroomAvailable(int id, const Timing& timing){
+	list<Course>::const_iterator it;
+
+	for(it = courses.begin(); it != courses.end(); it++)
+	{
+		if(id == it->getClassroomId())
+		{
+			if(timing.intersect(it->getTiming()) == true)
+				return false;
+		}
+	}
+
+	return true;
+}
+
 
 
 
@@ -158,6 +173,21 @@ void Timetable::deleteProfessorByIndex(int index){
 	professors.erase(it);
 }
 
+bool Timetable::isProfessorAvailable(int id, const Timing& timing){
+	list<Course>::const_iterator it;
+
+	for(it = courses.begin(); it != courses.end(); it++)
+	{
+		if(it->getProfessorId() == id)
+		{
+			if(timing.intersect(it->getTiming()) == true)
+				return false;
+		}
+	}
+
+	return true;
+}
+
 
 
 set<Group> Timetable::getGroups() const{
@@ -227,6 +257,47 @@ void Timetable::deleteGroupByIndex(int index){
 	advance(it, index);
 	groups.erase(it);
 }
+
+bool Timetable::isGroupAvailable(int id, const Timing& timing){
+	list<Course>::const_iterator it;
+
+	for(it = courses.begin(); it != courses.end(); it++)
+	{
+		if(it->isGroupIdPresent(id) == true)
+		{
+			if(timing.intersect(it->getTiming()) == true)
+				return false;
+		}
+	}
+
+	return true;
+}
+
+
+
+void schedule(Course& c, const Timing& t){
+
+	if(!isProfessorAvailable(c.getProfessorId(), t))
+		throw TimingException("Prof non disponible !", NO_TIMING);
+
+	if(!isClassroomAvailable(c.getClassroomId(), t))
+		throw TimingException("Local non disponible !", NO_TIMING);
+
+	set<int>::const_iterator it;
+	for(it = c.getGroupsIds().begin(); it != c.getGroupsIds().end(); it++)
+	{
+		if(!isGroupAvailable(*it, t))
+			throw TimingException("Group " + to_string(*it) + " non disponible ! ", NO_TIMING);
+	}
+
+	c.setTiming(t);
+	c.setCode(Event::currentCode);
+	Event::currentCode++;
+
+	courses.insert(c);
+}
+
+
 
 void Timetable::clear(){
 	classrooms.clear();

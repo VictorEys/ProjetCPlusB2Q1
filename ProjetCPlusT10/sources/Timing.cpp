@@ -173,5 +173,19 @@ namespace planning{
 				(start == t.start) &&
 				(duration == t.duration));
 	}
+
+
+	bool Timing::intersect(const Timing& t) const{
+		if(day != t.day)
+			return false;
+
+		Time end1 = start + duration;
+		Time end2 = t.start + t.duration;
+
+		if(start < end2 && t.start < end1)
+			return true;
+
+		return false;
+	}
 }
 

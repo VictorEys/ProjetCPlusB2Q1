@@ -2,13 +2,13 @@
 <classrooms>
 <Classroom>
 <id>
-4
+3
 </id>
 <name>
 AN
 </name>
 <seatingCapacity>
-150
+23
 </seatingCapacity>
 </Classroom>
 </classrooms>

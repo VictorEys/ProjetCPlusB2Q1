@@ -52,7 +52,7 @@ namespace planning{
 	}
 	  
 	Event::Event(){
-		code = currentCode;
+		code = -1;
 		title = new char[10];
 		strcpy(title, "Sans titre");
 		timing = nullptr;
@@ -62,8 +62,8 @@ namespace planning{
 		#endif
 	}
 
-	Event::Event(int c, const char* t){
-		code = c;
+	Event::Event(const char* t){
+		code = -1;
 		title = new char[strlen(t) + 1];
 		strcpy(title, t);
 		timing = nullptr;
@@ -73,8 +73,8 @@ namespace planning{
 		#endif
 	}
 
-	Event::Event(int c, const char* t, Timing a){
-		code = c;
+	Event::Event(const char* t, Timing a){
+		code = -1;
 		title = new char[strlen(t) + 1];
 		strcpy(title, t);
 		timing = new Timing(a);

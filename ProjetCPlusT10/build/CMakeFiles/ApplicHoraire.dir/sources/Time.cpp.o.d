@@ -1,5 +1,5 @@
 CMakeFiles/ApplicHoraire.dir/sources/Time.cpp.o: \
- /home/student/LaboCpp2026/ProjetCPlusB2Q1/ProjetCPlusT10/sources/Time.cpp \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/sources/Time.cpp \
  /usr/include/stdc-predef.h /usr/include/c++/11/iostream \
  /usr/include/c++/11/x86_64-redhat-linux/bits/c++config.h \
  /usr/include/bits/wordsize.h \
@@ -130,6 +130,6 @@ CMakeFiles/ApplicHoraire.dir/sources/Time.cpp.o: \
  /usr/include/c++/11/bits/ostream.tcc /usr/include/c++/11/istream \
  /usr/include/c++/11/bits/istream.tcc /usr/include/c++/11/sstream \
  /usr/include/c++/11/bits/sstream.tcc \
- /home/student/LaboCpp2026/ProjetCPlusB2Q1/ProjetCPlusT10/includes/Time.h \
- /home/student/LaboCpp2026/ProjetCPlusB2Q1/ProjetCPlusT10/includes/TimeException.h \
- /home/student/LaboCpp2026/ProjetCPlusB2Q1/ProjetCPlusT10/includes/Exception.h
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Time.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/TimeException.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Exception.h

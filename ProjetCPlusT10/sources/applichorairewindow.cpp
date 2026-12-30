@@ -698,6 +698,56 @@ void ApplicHoraireWindow::on_pushButtonPlanifier_clicked()
     cout << "Clic sur bouton Planifier" << endl;
     // TO DO (Etape 11)
 
+    int profIndex = getIndexProfessorSelection()
+    if(profIndex == -1)
+    {
+      dialogError("Erreur", "Veuillez sélectionner un professeur !");
+      return;  
+    }
+
+    list<int> groupIndexes = getIndexesGroupsSelection();
+    if(groupIndexes.empty())
+    {
+        dialogError("Erreur", "Veuillez sélectionner minimum 1 groupe !");
+        return; 
+    }
+
+    int classroomIndex = getIndexClassroomSelection()
+    if(classroomIndex == -1)
+    {
+        dialogError("Erreur", "Veuillez sélectionner un Local !");
+        return; 
+    }
+
+    string day = getDaySelection();
+
+    if(getHourStart() == -1)
+    {
+        dialogError("Erreur", "Heure de début ne peut pas être vide !");
+        return;
+    }
+
+    if(getMinuteStart() == -1)
+    {
+        dialogError("Erreur", "Minute de début ne peut pas être vide !");
+        return;
+    }
+
+    if(getDuration() == -1)
+    {
+        dialogError("Erreur", "Durée ne peut pas être vide !");
+        return;
+    }
+
+    string title = getTitle();
+    if(title.empty() || title[0] == ' ')
+    {
+        dialogError("Erreur", "Intitulé ne peux pas être vide ou commencer par un espace !");
+        return;
+    }
+
+
+
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
