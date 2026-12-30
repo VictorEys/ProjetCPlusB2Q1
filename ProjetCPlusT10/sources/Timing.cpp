@@ -77,6 +77,9 @@ namespace planning{
 		start = a;
 		duration = b;
 
+		start + duration;
+
+
 		#ifdef DEBUG
 		cout << "--- Constructeur d'initialisation Timing ---" << endl;
 		#endif

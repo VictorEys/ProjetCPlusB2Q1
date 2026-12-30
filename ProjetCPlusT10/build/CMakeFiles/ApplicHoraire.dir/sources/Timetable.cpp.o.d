@@ -40,7 +40,10 @@ CMakeFiles/ApplicHoraire.dir/sources/Timetable.cpp.o: \
  /usr/include/c++/11/bits/stl_set.h /usr/include/c++/11/initializer_list \
  /usr/include/c++/11/bits/stl_multiset.h \
  /usr/include/c++/11/bits/range_access.h \
- /usr/include/c++/11/bits/erase_if.h \
+ /usr/include/c++/11/bits/erase_if.h /usr/include/c++/11/list \
+ /usr/include/c++/11/bits/stl_list.h \
+ /usr/include/c++/11/bits/allocated_ptr.h \
+ /usr/include/c++/11/bits/list.tcc \
  /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Classroom.h \
  /usr/include/c++/11/string /usr/include/c++/11/bits/stringfwd.h \
  /usr/include/c++/11/bits/char_traits.h \
@@ -117,8 +120,10 @@ CMakeFiles/ApplicHoraire.dir/sources/Timetable.cpp.o: \
  /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Schedulable.h \
  /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Professor.h \
  /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Group.h \
- /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Exception.h \
- /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/XmlFileSerializer.hpp \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Course.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Event.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Timing.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Time.h \
  /usr/include/c++/11/iostream /usr/include/c++/11/ostream \
  /usr/include/c++/11/ios /usr/include/c++/11/exception \
  /usr/include/c++/11/bits/exception_ptr.h \
@@ -140,13 +145,19 @@ CMakeFiles/ApplicHoraire.dir/sources/Timetable.cpp.o: \
  /usr/include/c++/11/bits/locale_facets.tcc \
  /usr/include/c++/11/bits/basic_ios.tcc \
  /usr/include/c++/11/bits/ostream.tcc /usr/include/c++/11/istream \
- /usr/include/c++/11/bits/istream.tcc /usr/include/c++/11/fstream \
- /usr/include/c++/11/bits/codecvt.h \
+ /usr/include/c++/11/bits/istream.tcc \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/TimeException.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Exception.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/TimingException.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Exception.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/TimingException.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/TimeException.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/XmlFileSerializer.hpp \
+ /usr/include/c++/11/fstream /usr/include/c++/11/bits/codecvt.h \
  /usr/include/c++/11/x86_64-redhat-linux/bits/basic_file.h \
  /usr/include/c++/11/x86_64-redhat-linux/bits/c++io.h \
  /usr/include/c++/11/bits/fstream.tcc \
  /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/XmlFileSerializerException.h \
- /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Exception.h \
  /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/XmlFileSerializer.ipp \
  /usr/include/c++/11/sstream /usr/include/c++/11/bits/sstream.tcc \
  /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/XmlFileSerializer.hpp \

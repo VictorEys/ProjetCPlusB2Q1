@@ -1,5 +1,7 @@
 #include "Timetable.h"
 #include "Exception.h"
+#include "TimingException.h"
+#include "TimeException.h"
 #include "XmlFileSerializer.hpp"
 
 #include <iostream>
@@ -275,34 +277,80 @@ bool Timetable::isGroupAvailable(int id, const Timing& timing){
 
 
 
-void schedule(Course& c, const Timing& t){
+void Timetable::schedule(Course& c, const Timing& t){
 
 	if(!isProfessorAvailable(c.getProfessorId(), t))
-		throw TimingException("Prof non disponible !", NO_TIMING);
+		throw TimingException("Prof non disponible !", TimingException::NO_TIMING);
 
 	if(!isClassroomAvailable(c.getClassroomId(), t))
-		throw TimingException("Local non disponible !", NO_TIMING);
+		throw TimingException("Local non disponible !", TimingException::NO_TIMING);
 
 	set<int>::const_iterator it;
 	for(it = c.getGroupsIds().begin(); it != c.getGroupsIds().end(); it++)
 	{
 		if(!isGroupAvailable(*it, t))
-			throw TimingException("Group " + to_string(*it) + " non disponible ! ", NO_TIMING);
+			throw TimingException("Group " + to_string(*it) + " non disponible ! ", TimingException::NO_TIMING);
 	}
 
 	c.setTiming(t);
 	c.setCode(Event::currentCode);
 	Event::currentCode++;
 
-	courses.insert(c);
+	courses.push_back(c);
 }
 
+
+
+string Timetable::tuple(const Course& c){
+	ostringstream oss;
+
+	oss << c.getCode() << ';'
+		<< c.getTiming().getDay() << ';'
+		<< c.getTiming().getStart().toString() << ';'
+		<< c.getTiming().getDuration().toString() << ';'
+		<< findClassroomById(c.getClassroomId()).getName() << ';'
+		<< c.getTitle() << ';'
+		<< findProfessorById(c.getProfessorId()).getLastName() << ' '
+		<< findProfessorById(c.getProfessorId()).getFirstName() << ';';
+
+	set<int>::const_iterator it;
+	for(it = c.getGroupsIds().begin(); it != c.getGroupsIds().end(); it++)
+	{
+		oss << findGroupById(*it).getName() << ", ";
+	}
+
+
+	return oss.str(); 
+}
+
+
+list<Course> Timetable::getCourses() const{
+	return courses;
+}
+
+
+void Timetable::deleteCourse(int code){
+	list<Course>::iterator it;
+
+    for(it = courses.begin(); it != courses.end(); it++)
+    {
+        if(it->getCode() == code)
+        {
+            courses.erase(it);
+            return;
+        }
+    }
+
+    throw Exception("Cours introuvable !");
+}
 
 
 void Timetable::clear(){
 	classrooms.clear();
 	professors.clear();
 	groups.clear();
+	courses.clear();
+
 }
 
 void Timetable::save(const string& timetableName){
@@ -310,9 +358,11 @@ void Timetable::save(const string& timetableName){
 	string fileGroups = timetableName + "_groups.xml";
 	string fileClassrooms = timetableName + "_classrooms.xml";
 	string fileConfig = timetableName + "_config.dat";
+	string fileCourses = timetableName + "_courses.xml";
 
 	ofstream config(fileConfig, ios::out);
 	config.write((char*)&Schedulable::currentId, sizeof(int));
+	config.write((char*)&Event::currentCode, sizeof(int));
 	config.close();
 
 	XmlFileSerializer<Professor> fsProfessors(fileProfessors, XmlFileSerializer<Professor>::WRITE, "professors");
@@ -335,6 +385,13 @@ void Timetable::save(const string& timetableName){
 	{
 		fsClassrooms.write(*itC);
 	}
+
+	XmlFileSerializer<Course> fsCourses(fileCourses, XmlFileSerializer<Course>::WRITE, "courses");
+	list<Course>::const_iterator itCo;
+	for(itCo = courses.begin(); itCo != courses.end(); itCo++)
+	{
+		fsCourses.write(*itCo);
+	}
 }
 
 void Timetable::load(const string& timetableName){
@@ -342,6 +399,7 @@ void Timetable::load(const string& timetableName){
 	string fileGroups = timetableName + "_groups.xml";
 	string fileClassrooms = timetableName + "_classrooms.xml";
 	string fileConfig = timetableName + "_config.dat";
+	string fileCourses = timetableName + "_courses.xml";
 
 	clear();
 
@@ -387,7 +445,22 @@ void Timetable::load(const string& timetableName){
 		}
 	}
 
+	XmlFileSerializer<Course> fsCourses(fileCourses, XmlFileSerializer<Course>::READ);
+	fin = false;
+	while(!fin)
+	{
+		try
+		{
+			courses.push_back(fsCourses.read());
+		}
+		catch(XmlFileSerializerException& e)
+		{
+			fin = true;
+		}
+	}
+
 	ifstream config(fileConfig, ios::in);
 	config.read((char*)&Schedulable::currentId, sizeof(int));
+	config.read((char*)&Event::currentCode, sizeof(int));
 	config.close();
 }

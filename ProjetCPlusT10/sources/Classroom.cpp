@@ -5,9 +5,6 @@
 using namespace std;
 
  ostream& operator<<(ostream& os, const Classroom& c){
- 	/*os << c.toString();
-
- 	return os;*/
 
  	os << "<Classroom>" << endl;
  	os << "<id>" << endl;

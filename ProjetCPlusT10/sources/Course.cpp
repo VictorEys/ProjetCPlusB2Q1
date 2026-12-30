@@ -8,6 +8,88 @@ using namespace std;
 
 namespace planning{
 
+	ostream& operator<<(ostream& os, const Course& c){
+		os << "<Course>" << endl;
+		os << "<code>" << endl;
+		os << c.getCode() << endl;
+		os << "</code>" << endl;
+		os << "<title>" << endl;
+		os << c.getTitle() << endl;
+		os << "</title>" << endl;
+		os << "<timing>" << endl;
+		os << c.getTiming() << endl;
+		os << "</timing>" << endl;
+		os << "<professorId>" << endl;
+		os << c.professorId << endl;
+		os << "</professorId>" << endl;
+		os << "<classroomId>" << endl;
+		os << c.classroomId << endl;
+		os << "</classroomId>" << endl;
+		os << "<groupsIds>" << endl;
+
+		set<int>::const_iterator it;
+		for(it = c.groupsIds.begin(); it != c.groupsIds.end(); it++)
+		{
+			os << "<groupId>" << endl;
+			os << *it << endl;
+			os << "</groupId>" << endl;
+		}
+		os << "</groupsIds>" << endl;
+		os << "</Course>" << endl;
+
+		return os;
+	}
+
+	istream& operator>>(istream& is, Course& c){
+	    string ligne;
+
+	    getline(is, ligne);
+	    getline(is, ligne);
+	    getline(is, ligne);
+	    c.setCode(stoi(ligne));
+
+	    getline(is, ligne);
+	    getline(is, ligne);
+	    getline(is, ligne);
+	    c.setTitle(ligne.c_str());
+
+	    getline(is, ligne);
+	    getline(is, ligne);
+
+	    Timing t;
+	    is >> t;
+	    c.setTiming(t);
+
+	    getline(is, ligne);
+	    getline(is, ligne);
+	    getline(is, ligne);
+	    c.professorId = stoi(ligne);
+
+	    getline(is, ligne);
+	    getline(is, ligne);
+	    getline(is, ligne);
+	    c.classroomId = stoi(ligne);
+
+	    getline(is, ligne);
+
+	    c.groupsIds.clear();
+
+	    while(getline(is, ligne) && ligne != "</groupsIds>")
+	    {
+	        if(ligne == "<groupId>")
+	        {
+	            getline(is, ligne);
+	            c.addGroupId(stoi(ligne));
+	            getline(is, ligne);
+	        }
+	    }
+
+	    getline(is, ligne);
+
+	    return is;
+	}
+
+
 	Course::Course() : Event()
 	{
 	    professorId = 0;
@@ -26,6 +108,7 @@ namespace planning{
 	    groupsIds = c.groupsIds;
 	}
 
+	Course::~Course(){}
 
 	void Course::setProfessorId(int id){
 		professorId = id;

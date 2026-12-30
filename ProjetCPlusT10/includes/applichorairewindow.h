@@ -20,6 +20,7 @@ private:
     void updateTableProfessors();
     void updateTableGroups();
     void updateTableClassrooms();
+    void updateTableCourses();
 
 public:
     ApplicHoraireWindow(QWidget *parent = nullptr);

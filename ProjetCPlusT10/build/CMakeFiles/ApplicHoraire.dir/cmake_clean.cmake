@@ -10,6 +10,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/ApplicHoraire.dir/ApplicHoraire_autogen/mocs_compilation.cpp.o.d"
   "CMakeFiles/ApplicHoraire.dir/sources/Classroom.cpp.o"
   "CMakeFiles/ApplicHoraire.dir/sources/Classroom.cpp.o.d"
+  "CMakeFiles/ApplicHoraire.dir/sources/Course.cpp.o"
+  "CMakeFiles/ApplicHoraire.dir/sources/Course.cpp.o.d"
   "CMakeFiles/ApplicHoraire.dir/sources/Event.cpp.o"
   "CMakeFiles/ApplicHoraire.dir/sources/Event.cpp.o.d"
   "CMakeFiles/ApplicHoraire.dir/sources/Exception.cpp.o"

@@ -523,6 +523,18 @@ void ApplicHoraireWindow::updateTableClassrooms(){
     }
 }
 
+void ApplicHoraireWindow::updateTableCourses(){
+    clearTableCourses();
+
+    list<Course> courses = timetable.getCourses();
+    list<Course>::const_iterator it;
+
+    for(it = courses.begin(); it != courses.end(); it++)
+    {
+        addTupleTableCourses(timetable.tuple(*it));
+    }
+}
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ///// Fonctions clics sur les boutons ////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -698,7 +710,9 @@ void ApplicHoraireWindow::on_pushButtonPlanifier_clicked()
     cout << "Clic sur bouton Planifier" << endl;
     // TO DO (Etape 11)
 
-    int profIndex = getIndexProfessorSelection()
+
+
+    int profIndex = getIndexProfessorSelection();
     if(profIndex == -1)
     {
       dialogError("Erreur", "Veuillez sélectionner un professeur !");
@@ -712,7 +726,7 @@ void ApplicHoraireWindow::on_pushButtonPlanifier_clicked()
         return; 
     }
 
-    int classroomIndex = getIndexClassroomSelection()
+    int classroomIndex = getIndexClassroomSelection();
     if(classroomIndex == -1)
     {
         dialogError("Erreur", "Veuillez sélectionner un Local !");
@@ -721,19 +735,22 @@ void ApplicHoraireWindow::on_pushButtonPlanifier_clicked()
 
     string day = getDaySelection();
 
-    if(getHourStart() == -1)
+    int hStart = getHourStart();
+    if(hStart == -1)
     {
         dialogError("Erreur", "Heure de début ne peut pas être vide !");
         return;
     }
 
-    if(getMinuteStart() == -1)
+    int mStart = getMinuteStart();
+    if(mStart == -1)
     {
         dialogError("Erreur", "Minute de début ne peut pas être vide !");
         return;
     }
 
-    if(getDuration() == -1)
+    int duration = getDuration();
+    if(duration == -1)
     {
         dialogError("Erreur", "Durée ne peut pas être vide !");
         return;
@@ -747,6 +764,47 @@ void ApplicHoraireWindow::on_pushButtonPlanifier_clicked()
     }
 
 
+    try
+    {
+        Timing t(day, Time(hStart, mStart), Time(duration));
+
+        Course c(title.c_str(), timetable.findProfessorByIndex(profIndex).getId(),
+                    timetable.findClassroomByIndex(classroomIndex).getId());
+
+        list<int>::const_iterator it;
+        for(it = groupIndexes.begin(); it != groupIndexes.end(); it++)
+        {
+            int groupId = timetable.findGroupByIndex(*it).getId();
+            c.addGroupId(groupId);
+        }
+
+        timetable.schedule(c, t);
+    }
+    catch(TimeException& e)
+    {
+        dialogError("Erreur encodage.", e.getMessage());
+        return;
+    }
+    catch(TimingException& e)
+    {
+        dialogError("Erreur d'horaire.", e.getMessage());
+        return;
+    }
+
+
+    clearHourStart();
+    clearMinuteStart();
+    clearDuration();
+    setTitle("");
+
+    clearTableCourses();
+
+    list<Course> courses = timetable.getCourses();
+    list<Course>::const_iterator itC;
+    for(itC = courses.begin(); itC != courses.end(); itC++)
+    {
+        addTupleTableCourses(timetable.tuple(*itC));
+    }
 
 }
 
@@ -793,6 +851,8 @@ void ApplicHoraireWindow::on_actionOuvrir_triggered()
     updateTableProfessors();
     updateTableGroups();
     updateTableClassrooms();
+    updateTableCourses();
+    
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -807,6 +867,7 @@ void ApplicHoraireWindow::on_actionNouveau_triggered()
     updateTableProfessors();
     updateTableGroups();
     updateTableClassrooms();
+    updateTableCourses();
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -917,6 +978,25 @@ void ApplicHoraireWindow::on_actionSupprimerCours_triggered()
     cout << "Clic sur Menu Supprimer --> Item Cours" << endl;
     // TO DO (Etape 11)
 
+    int code = dialogInputInt("Demande code", "Entrez le code du cours à supprimer.");
+
+    try
+    {
+        timetable.deleteCourse(code);
+    }
+    catch(Exception& e)
+    {
+        dialogError("Erreur delete", e.getMessage());
+    }
+
+    clearTableCourses();
+
+    list<Course> courses = timetable.getCourses();
+    list<Course>::const_iterator it;
+    for(it = courses.begin(); it != courses.end(); it++)
+    {
+        addTupleTableCourses(timetable.tuple(*it));
+    }
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -39,9 +39,9 @@ namespace planning{
 		//opérateur
 		Time& operator=(const Time& t);
 		Time operator+(int t) const;
-		Time operator+(const Time& t);
+		Time operator+(const Time& t) const;
 		Time operator-(int t) const;
-		Time operator-(const Time& t);
+		Time operator-(const Time& t) const;
 		bool operator<(const Time& t) const;
 		bool operator>(const Time& t) const;
 		bool operator==(const Time& t) const; 

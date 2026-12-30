@@ -10,6 +10,7 @@
 #include "Course.h"
 
 using namespace std;
+using namespace planning;
 
 class Timetable{
 private:
@@ -49,7 +50,7 @@ public:
 	void deleteProfessorById(int id);
 	bool isProfessorAvailable(int id, const Timing& timing);
 
-	set<Group>getGroups() const;
+	set<Group> getGroups() const;
 	void addGroup(const string& name);
 	void displayGroups() const;
 	Group findGroupById(int id) const;
@@ -59,6 +60,11 @@ public:
 	bool isGroupAvailable(int id, const Timing& timing);
 
 	void schedule(Course& c, const Timing& t);
+
+	string tuple(const Course& c);
+
+	list<Course> getCourses() const;
+	void deleteCourse(int code);
 
 	void clear();
 	void save(const string& timetableName);

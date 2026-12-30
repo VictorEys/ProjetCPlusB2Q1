@@ -171,7 +171,7 @@ namespace planning{
 		return resultat;
 	}
 
-	Time Time::operator+(const Time& t)
+	Time Time::operator+(const Time& t) const
 	{
 		Time resultat;
 
@@ -204,7 +204,7 @@ namespace planning{
 		return resultat;		 
 	}
 
-	Time Time::operator-(const Time& t)
+	Time Time::operator-(const Time& t) const
 	{
 		Time resultat;
 		int totMinutes = (hour * 60 + minute) - (t.hour * 60 + t.minute);

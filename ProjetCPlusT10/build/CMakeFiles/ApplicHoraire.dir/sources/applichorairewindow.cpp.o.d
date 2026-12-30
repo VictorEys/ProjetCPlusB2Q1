@@ -228,6 +228,23 @@ CMakeFiles/ApplicHoraire.dir/sources/applichorairewindow.cpp.o: \
  /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Schedulable.h \
  /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Professor.h \
  /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Group.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Course.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Event.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Timing.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Time.h \
+ /usr/include/c++/11/iostream /usr/include/c++/11/ostream \
+ /usr/include/c++/11/ios /usr/include/c++/11/bits/basic_ios.h \
+ /usr/include/c++/11/bits/locale_facets.h /usr/include/c++/11/cwctype \
+ /usr/include/wctype.h /usr/include/bits/wctype-wchar.h \
+ /usr/include/c++/11/x86_64-redhat-linux/bits/ctype_base.h \
+ /usr/include/c++/11/x86_64-redhat-linux/bits/ctype_inline.h \
+ /usr/include/c++/11/bits/locale_facets.tcc \
+ /usr/include/c++/11/bits/basic_ios.tcc \
+ /usr/include/c++/11/bits/ostream.tcc /usr/include/c++/11/istream \
+ /usr/include/c++/11/bits/istream.tcc \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/TimeException.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Exception.h \
+ /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/TimingException.h \
  /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/ui_applichorairewindow.h \
  /usr/include/qt5/QtCore/QVariant /usr/include/qt5/QtCore/qvariant.h \
  /usr/include/qt5/QtCore/qmap.h /usr/include/qt5/QtWidgets/QAction \
@@ -296,15 +313,5 @@ CMakeFiles/ApplicHoraire.dir/sources/applichorairewindow.cpp.o: \
  /usr/include/qt5/QtWidgets/qfiledialog.h /usr/include/qt5/QtCore/qdir.h \
  /usr/include/qt5/QtCore/qfileinfo.h /usr/include/qt5/QtCore/qfile.h \
  /usr/include/qt5/QtCore/qfiledevice.h /usr/include/qt5/QtCore/qurl.h \
- /usr/include/c++/11/iostream /usr/include/c++/11/ostream \
- /usr/include/c++/11/ios /usr/include/c++/11/bits/basic_ios.h \
- /usr/include/c++/11/bits/locale_facets.h /usr/include/c++/11/cwctype \
- /usr/include/wctype.h /usr/include/bits/wctype-wchar.h \
- /usr/include/c++/11/x86_64-redhat-linux/bits/ctype_base.h \
- /usr/include/c++/11/x86_64-redhat-linux/bits/ctype_inline.h \
- /usr/include/c++/11/bits/locale_facets.tcc \
- /usr/include/c++/11/bits/basic_ios.tcc \
- /usr/include/c++/11/bits/ostream.tcc /usr/include/c++/11/istream \
- /usr/include/c++/11/bits/istream.tcc /usr/include/c++/11/sstream \
- /usr/include/c++/11/bits/sstream.tcc \
+ /usr/include/c++/11/sstream /usr/include/c++/11/bits/sstream.tcc \
  /home/student/C++/EtapesCpp/ProjetCPlusT10/includes/Exception.h

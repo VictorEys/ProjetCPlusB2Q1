@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classrooms>
+<Classroom>
+<id>
+4
+</id>
+<name>
+AN
+</name>
+<seatingCapacity>
+50
+</seatingCapacity>
+</Classroom></classrooms>
