@@ -297,6 +297,7 @@ void Timetable::schedule(Course& c, const Timing& t){
 	Event::currentCode++;
 
 	courses.push_back(c);
+	courses.sort();
 }
 
 

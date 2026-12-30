@@ -75,7 +75,7 @@ void XmlFileSerializer<T>::write(const T& val){
 		throw XmlFileSerializerException("Erreur : Ecriture non autorisee !", XmlFileSerializerException::NOT_ALLOWED);
 	}
 
-	file << val;
+	file << val << endl;
 }
 
 template<typename T>

@@ -863,6 +863,7 @@ void ApplicHoraireWindow::on_actionNouveau_triggered()
 
     timetable.clear();
     Schedulable::currentId = 1;
+    Event::currentCode = 1;
 
     updateTableProfessors();
     updateTableGroups();

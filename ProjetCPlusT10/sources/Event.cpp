@@ -53,7 +53,7 @@ namespace planning{
 	  
 	Event::Event(){
 		code = -1;
-		title = new char[10];
+		title = new char[20];
 		strcpy(title, "Sans titre");
 		timing = nullptr;
 

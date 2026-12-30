@@ -35,7 +35,7 @@ namespace planning{
 			os << "</groupId>" << endl;
 		}
 		os << "</groupsIds>" << endl;
-		os << "</Course>" << endl;
+		os << "</Course>";
 
 		return os;
 	}
